@@ -7,8 +7,7 @@ A modern, complete, and responsive Employee Management System designed to demons
 ## 🚀 Recommended Workspace Setup
 
 To work with this project directly in your editor workspace, please set the project directory as your active workspace:
-- **Workspace Path:** `C:\Users\sahoo\.gemini\antigravity\scratch\Employee-Management-System`
-
+- **Workspace Path:** `C:\Users\sahoo\OneDrive\Desktop\IARE\IV sem\devops\external\Employee-Management-System
 ---
 
 ## 🛠️ Technology Stack
