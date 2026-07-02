@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to Employee Management System Admin Dashboard - DevOps Culture & Practices Project">
+    <title>Login | Employee Management System</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+    <div class="glass-card login-card">
+        <div class="login-logo">
+            <i class="fa-solid fa-square-poll-horizontal"></i>
+            <h1>EMS Admin</h1>
+            <p>DevOps Culture & Practices Project</p>
+        </div>
+        
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="password-toggle-wrapper">
+                    <input type="text" id="username" class="form-control" placeholder="Enter username" required autocomplete="username">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-toggle-wrapper">
+                    <input type="password" id="password" class="form-control" placeholder="Enter password" required autocomplete="current-password">
+                    <button type="button" id="togglePassword" class="password-toggle-btn" aria-label="Show password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; margin-bottom: 1.5rem;">
+                <input type="checkbox" id="rememberMe" style="accent-color: var(--accent-blue); width: 16px; height: 16px; cursor: pointer;">
+                <label for="rememberMe" style="margin-bottom: 0; cursor: pointer; user-select: none;">Remember me</label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; height: 45px;">
+                <i class="fa-solid fa-right-to-bracket"></i> Sign In
+            </button>
+        </form>
+        
+        <div class="login-footer">
+            <p>Default credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Login Script -->
+    <script src="js/login.js"></script>
+</body>
+</html>

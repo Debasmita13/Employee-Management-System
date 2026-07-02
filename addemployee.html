@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Management System - Add / Edit Employee Profile">
+    <title>Add/Edit Employee | Employee Management System</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-square-poll-horizontal"></i>
+                <span>EMS Admin</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li id="menu-dashboard">
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li id="menu-employees">
+                    <a href="employees.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li id="menu-reports">
+                    <a href="reports.html">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li id="menu-devops">
+                    <a href="devops.html">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>DevOps</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button type="button" class="toggle-sidebar-btn" id="toggleSidebar" aria-label="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="page-title" style="margin-bottom: 0;">
+                        <h1 style="font-size: 1.25rem;" id="navPageTitle">Add Employee</h1>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="user-profile-nav">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='50' fill='%230078d4'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='40' font-family='Outfit'>A</text></svg>" alt="Admin Avatar" class="user-avatar-small">
+                        <div class="user-info-text">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">System Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content Body -->
+            <div class="content-body">
+                <!-- Page Title -->
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1 id="formHeaderTitle">Add New Employee</h1>
+                        <p id="formHeaderSubtitle">Fill out the profile details to append a new employee record to Local Storage.</p>
+                    </div>
+                    <div class="header-actions">
+                        <a href="employees.html" class="btn btn-secondary">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Directory
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="glass-card">
+                    <form id="employeeForm" novalidate>
+                        <div class="form-grid">
+                            
+                            <!-- First Name -->
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" class="form-control" placeholder="e.g. Jane" required>
+                            </div>
+                            
+                            <!-- Last Name -->
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" class="form-control" placeholder="e.g. Smith" required>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" class="form-control" placeholder="e.g. jane.smith@company.com" required>
+                            </div>
+                            
+                            <!-- Phone -->
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="e.g. 123-456-7890" required>
+                            </div>
+
+                            <!-- Department -->
+                            <div class="form-group">
+                                <label for="department">Department *</label>
+                                <select id="department" class="form-control" required>
+                                    <option value="" disabled selected>Select Department</option>
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+
+                            <!-- Designation -->
+                            <div class="form-group">
+                                <label for="designation">Designation *</label>
+                                <select id="designation" class="form-control" required disabled>
+                                    <option value="" disabled selected>Select Department first</option>
+                                    <!-- Populated dynamically based on department -->
+                                </select>
+                            </div>
+
+                            <!-- Salary -->
+                            <div class="form-group">
+                                <label for="salary">Base Salary (USD / Year) *</label>
+                                <input type="number" id="salary" class="form-control" placeholder="e.g. 85000" min="1" required>
+                            </div>
+
+                            <!-- Avatar Selection (Accent Theme) -->
+                            <div class="form-group">
+                                <label>Profile Avatar Theme</label>
+                                <div class="avatar-selector" id="avatarColorSelector">
+                                    <!-- Preset circles built dynamically -->
+                                </div>
+                                <input type="hidden" id="selectedColor" value="#0078d4">
+                            </div>
+
+                            <!-- Form Buttons -->
+                            <div class="form-actions-row">
+                                <button type="button" class="btn btn-secondary" onclick="window.location.href='employees.html'">Cancel</button>
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Employee
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <p>Employee Management System &copy; 2026. Developed for DevOps Culture and Practices Project</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Core Logic Scripts -->
+    <script src="js/employee.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Layout styling
+            initializeLayout('menu-employees');
+
+            // Form inputs
+            const form = document.getElementById('employeeForm');
+            const firstNameInput = document.getElementById('firstName');
+            const lastNameInput = document.getElementById('lastName');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const departmentSelect = document.getElementById('department');
+            const designationSelect = document.getElementById('designation');
+            const salaryInput = document.getElementById('salary');
+            const colorInput = document.getElementById('selectedColor');
+            
+            // Populating department selector
+            DEPARTMENTS.forEach(dept => {
+                const opt = document.createElement('option');
+                opt.value = dept;
+                opt.textContent = dept;
+                departmentSelect.appendChild(opt);
+            });
+
+            // Handle department change to populate designations
+            departmentSelect.addEventListener('change', () => {
+                const dept = departmentSelect.value;
+                designationSelect.innerHTML = '<option value="" disabled selected>Select Designation</option>';
+                
+                if (DESIGNATIONS[dept]) {
+                    DESIGNATIONS[dept].forEach(desg => {
+                        const opt = document.createElement('option');
+                        opt.value = desg;
+                        opt.textContent = desg;
+                        designationSelect.appendChild(opt);
+                    });
+                    designationSelect.disabled = false;
+                } else {
+                    designationSelect.disabled = true;
+                }
+            });
+
+            // Set up profile colors selector
+            const colorContainer = document.getElementById('avatarColorSelector');
+            AVATAR_COLORS.forEach((color, idx) => {
+                const img = document.createElement('img');
+                img.className = 'avatar-option' + (idx === 0 ? ' selected' : '');
+                img.src = generateAvatarSVG('AA', color);
+                img.alt = 'Color Option';
+                img.onclick = () => {
+                    document.querySelectorAll('.avatar-option').forEach(el => el.classList.remove('selected'));
+                    img.classList.add('selected');
+                    colorInput.value = color;
+                };
+                colorContainer.appendChild(img);
+            });
+
+            // Detect if Edit Mode (check query param `?id=EMSXXXX`)
+            const urlParams = new URLSearchParams(window.location.search);
+            const employeeId = urlParams.get('id');
+            let isEditMode = false;
+
+            if (employeeId) {
+                const employee = EmployeeDB.getEmployee(employeeId);
+                if (employee) {
+                    isEditMode = true;
+                    // Update titles
+                    document.getElementById('navPageTitle').textContent = 'Edit Employee';
+                    document.getElementById('formHeaderTitle').textContent = `Edit Profile: ${employee.firstName} ${employee.lastName}`;
+                    document.getElementById('formHeaderSubtitle').textContent = `Modify credentials for ${employee.id} stored in Local Storage.`;
+                    document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-user-check"></i> Update Profile';
+
+                    // Populate fields
+                    firstNameInput.value = employee.firstName;
+                    lastNameInput.value = employee.lastName;
+                    emailInput.value = employee.email;
+                    phoneInput.value = employee.phone;
+                    departmentSelect.value = employee.department;
+                    
+                    // Trigger department change event to populate designations dropdown
+                    departmentSelect.dispatchEvent(new Event('change'));
+                    designationSelect.value = employee.designation;
+                    
+                    salaryInput.value = employee.salary;
+                    colorInput.value = employee.avatarColor;
+
+                    // Select correct avatar option color
+                    document.querySelectorAll('.avatar-option').forEach(el => {
+                        // Re-draw selectors with the loaded employee's initials
+                        const tempColor = el.onclick.toString().match(/#\w+/); // extracts color
+                        const initials = `${employee.firstName.charAt(0)}${employee.lastName.charAt(0)}`.toUpperCase();
+                        
+                        // Extract color and update image source
+                        const colorHex = el.src.match(/fill=(%23\w+)/)[1].replace('%23', '#');
+                        el.src = generateAvatarSVG(initials, colorHex);
+                        
+                        if (colorHex === employee.avatarColor) {
+                            el.classList.add('selected');
+                        } else {
+                            el.classList.remove('selected');
+                        }
+                    });
+                } else {
+                    showToast('Employee profile not found.', 'error');
+                }
+            }
+
+            // Form Submit Logic
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const empData = {
+                    firstName: firstNameInput.value.trim(),
+                    lastName: lastNameInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    phone: phoneInput.value.trim(),
+                    department: departmentSelect.value,
+                    designation: designationSelect.value,
+                    salary: parseFloat(salaryInput.value),
+                    avatarColor: colorInput.value
+                };
+
+                // Basic validation
+                if (!empData.firstName || !empData.lastName || !empData.email || !empData.phone || !empData.department || !empData.designation || isNaN(empData.salary)) {
+                    showToast('Please fill out all required fields marked with *', 'warning');
+                    return;
+                }
+
+                // Simple regex validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(empData.email)) {
+                    showToast('Please enter a valid email address format', 'warning');
+                    return;
+                }
+
+                if (isEditMode) {
+                    const success = EmployeeDB.updateEmployee(employeeId, empData);
+                    if (success) {
+                        showToast('Employee profile updated successfully!', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'employees.html';
+                        }, 1000);
+                    } else {
+                        showToast('Failed to update employee details.', 'error');
+                    }
+                } else {
+                    const newEmp = EmployeeDB.addEmployee(empData);
+                    if (newEmp) {
+                        showToast(`Employee ${newEmp.firstName} added successfully!`, 'success');
+                        setTimeout(() => {
+                            window.location.href = 'employees.html';
+                        }, 1000);
+                    } else {
+                        showToast('Failed to add employee.', 'error');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

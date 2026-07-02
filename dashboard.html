@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Management System - Admin Dashboard Overview">
+    <title>Dashboard | Employee Management System</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-square-poll-horizontal"></i>
+                <span>EMS Admin</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li id="menu-dashboard">
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li id="menu-employees">
+                    <a href="employees.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li id="menu-reports">
+                    <a href="reports.html">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li id="menu-devops">
+                    <a href="devops.html">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>DevOps</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button type="button" class="toggle-sidebar-btn" id="toggleSidebar" aria-label="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="page-title" style="margin-bottom: 0;">
+                        <h1 style="font-size: 1.25rem;">Dashboard Overview</h1>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="notifications-dropdown">
+                        <button type="button" class="nav-icon-btn" id="notificationBtn" aria-label="View Notifications">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="badge-dot"></span>
+                        </button>
+                    </div>
+                    
+                    <div class="user-profile-nav">
+                        <!-- Small SVG dynamic avatar loaded by js -->
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='50' fill='%230078d4'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='40' font-family='Outfit'>A</text></svg>" alt="Admin Avatar" class="user-avatar-small" id="navUserAvatar">
+                        <div class="user-info-text">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">System Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content Body -->
+            <div class="content-body">
+                <!-- Page Title -->
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Welcome Back, Admin</h1>
+                        <p>Here is your enterprise operations and employee overview status.</p>
+                    </div>
+                    <div class="header-actions">
+                        <a href="addemployee.html" class="btn btn-primary">
+                            <i class="fa-solid fa-user-plus"></i> Add Employee
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="glass-card stat-card blue">
+                        <div class="stat-info">
+                            <h3>Total Employees</h3>
+                            <div class="stat-value" id="stat-total-employees">0</div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card stat-card cyan">
+                        <div class="stat-info">
+                            <h3>Departments</h3>
+                            <div class="stat-value" id="stat-departments">0</div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-sitemap"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stat-card green">
+                        <div class="stat-info">
+                            <h3>Avg Attendance</h3>
+                            <div class="stat-value" id="stat-attendance">0%</div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stat-card yellow">
+                        <div class="stat-info">
+                            <h3>Active Users</h3>
+                            <div class="stat-value" id="stat-active-users">1</div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-desktop"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="dashboard-grid">
+                    <div class="glass-card chart-card">
+                        <h3>Salary Distribution by Department</h3>
+                        <div class="chart-container">
+                            <canvas id="salaryBarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card chart-card">
+                        <h3>Department Composition</h3>
+                        <div class="chart-container">
+                            <canvas id="deptPieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row Grid -->
+                <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+                    <!-- Recent Activities -->
+                    <div class="glass-card" style="min-height: 300px;">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list" id="activityList">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- System Info / DevOps Shortcut -->
+                    <div class="glass-card" style="min-height: 300px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3>DevOps Pipeline Status</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem; margin-bottom: 1rem;">
+                                Manage the continuous deployment workspace and verify pipeline stability.
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color);">
+                                    <span style="color: var(--text-secondary);"><i class="fa-solid fa-code-branch" style="margin-right: 5px;"></i> Active Branch:</span>
+                                    <strong style="color: var(--accent-cyan);" id="dashBranchName">main</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color);">
+                                    <span style="color: var(--text-secondary);"><i class="fa-solid fa-circle-check" style="margin-right: 5px; color: var(--accent-green);"></i> Build Health:</span>
+                                    <strong style="color: var(--accent-green);" id="dashBuildStatus">Passing</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                    <span style="color: var(--text-secondary);"><i class="fa-solid fa-docker" style="margin-right: 5px; color: #0db7ed;"></i> Docker Image:</span>
+                                    <strong style="color: var(--text-light);" id="dashDockerImage">ems-app:latest</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="devops.html" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+                            <i class="fa-solid fa-gears"></i> Open DevOps Workspace
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <p>Employee Management System &copy; 2026. Developed for DevOps Culture and Practices Project</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Core Logic Scripts -->
+    <script src="js/employee.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

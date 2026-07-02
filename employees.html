@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Management System - Employee Database List">
+    <title>Employees | Employee Management System</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-square-poll-horizontal"></i>
+                <span>EMS Admin</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li id="menu-dashboard">
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li id="menu-employees">
+                    <a href="employees.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li id="menu-reports">
+                    <a href="reports.html">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li id="menu-devops">
+                    <a href="devops.html">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>DevOps</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button type="button" class="toggle-sidebar-btn" id="toggleSidebar" aria-label="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="page-title" style="margin-bottom: 0;">
+                        <h1 style="font-size: 1.25rem;">Employee Directory</h1>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="user-profile-nav">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='50' fill='%230078d4'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='40' font-family='Outfit'>A</text></svg>" alt="Admin Avatar" class="user-avatar-small">
+                        <div class="user-info-text">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">System Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content Body -->
+            <div class="content-body">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Manage Employees</h1>
+                        <p>Search, filter, edit, or remove profiles in the local employee directory.</p>
+                    </div>
+                    <div class="header-actions">
+                        <a href="addemployee.html" class="btn btn-primary">
+                            <i class="fa-solid fa-user-plus"></i> Add Employee
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Filters & Search Toolbar -->
+                <div class="glass-card filter-toolbar">
+                    <div class="filter-left">
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" class="form-control" placeholder="Search by name, ID or designation...">
+                        </div>
+                        
+                        <select id="departmentFilter" class="form-control filter-select" aria-label="Filter by Department">
+                            <option value="">All Departments</option>
+                            <!-- Populated by JS -->
+                        </select>
+
+                        <select id="sortFilter" class="form-control filter-select" aria-label="Sort Employees">
+                            <option value="id-asc">Sort: ID (Oldest First)</option>
+                            <option value="id-desc">Sort: ID (Newest First)</option>
+                            <option value="name-asc">Sort: Name (A-Z)</option>
+                            <option value="name-desc">Sort: Name (Z-A)</option>
+                            <option value="salary-desc">Sort: Salary (Highest)</option>
+                            <option value="salary-asc">Sort: Salary (Lowest)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Employees Table Card -->
+                <div class="glass-card" style="padding: 1rem;">
+                    <div class="table-responsive">
+                        <table class="custom-table" id="employeesTable">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Salary</th>
+                                    <th>Attendance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeesTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0.5rem 0.5rem 0.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+                        <div id="tableSummaryText">Showing 0 of 0 entries</div>
+                        <div style="font-size: 0.8rem; letter-spacing: 0.5px;">PERSISTENT DATA</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <p>Employee Management System &copy; 2026. Developed for DevOps Culture and Practices Project</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Core Logic Scripts -->
+    <script src="js/employee.js"></script>
+    <script>
+        // Inline DOM Controller for Employees page to tie with core employee.js logic
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeLayout('menu-employees');
+
+            // Render department select dropdown
+            const deptFilter = document.getElementById('departmentFilter');
+            DEPARTMENTS.forEach(dept => {
+                const opt = document.createElement('option');
+                opt.value = dept;
+                opt.textContent = dept;
+                deptFilter.appendChild(opt);
+            });
+
+            // UI Elements
+            const tableBody = document.getElementById('employeesTableBody');
+            const searchInput = document.getElementById('searchInput');
+            const sortFilter = document.getElementById('sortFilter');
+            const tableSummary = document.getElementById('tableSummaryText');
+
+            // Function to load and render employee table rows
+            function renderTable() {
+                let employees = EmployeeDB.getEmployees();
+                const searchQuery = searchInput.value.toLowerCase().trim();
+                const selectedDept = deptFilter.value;
+                const sortVal = sortFilter.value;
+
+                // 1. Filter
+                if (searchQuery) {
+                    employees = employees.filter(emp => 
+                        `${emp.firstName} ${emp.lastName}`.toLowerCase().includes(searchQuery) ||
+                        emp.id.toLowerCase().includes(searchQuery) ||
+                        emp.designation.toLowerCase().includes(searchQuery) ||
+                        emp.email.toLowerCase().includes(searchQuery)
+                    );
+                }
+
+                if (selectedDept) {
+                    employees = employees.filter(emp => emp.department === selectedDept);
+                }
+
+                // 2. Sort
+                employees.sort((a, b) => {
+                    if (sortVal === 'id-asc') {
+                        return a.id.localeCompare(b.id);
+                    } else if (sortVal === 'id-desc') {
+                        return b.id.localeCompare(a.id);
+                    } else if (sortVal === 'name-asc') {
+                        const nameA = `${a.firstName} ${a.lastName}`;
+                        const nameB = `${b.firstName} ${b.lastName}`;
+                        return nameA.localeCompare(nameB);
+                    } else if (sortVal === 'name-desc') {
+                        const nameA = `${a.firstName} ${a.lastName}`;
+                        const nameB = `${b.firstName} ${b.lastName}`;
+                        return nameB.localeCompare(nameA);
+                    } else if (sortVal === 'salary-desc') {
+                        return b.salary - a.salary;
+                    } else if (sortVal === 'salary-asc') {
+                        return a.salary - b.salary;
+                    }
+                    return 0;
+                });
+
+                // 3. Render HTML
+                if (employees.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="8" style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+                                <i class="fa-solid fa-face-frown" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+                                No employees found matching criteria.
+                            </td>
+                        </tr>
+                    `;
+                    tableSummary.textContent = `Showing 0 of 0 entries`;
+                    return;
+                }
+
+                tableBody.innerHTML = employees.map(emp => {
+                    const avatarSrc = generateAvatarSVG(emp.initials, emp.avatarColor);
+                    
+                    // Attendance badge color logic
+                    let attBadgeClass = 'badge-success';
+                    if (emp.attendance < 90) attBadgeClass = 'badge-warning';
+                    if (emp.attendance < 85) attBadgeClass = 'badge-danger';
+
+                    return `
+                        <tr>
+                            <td>
+                                <div class="employee-meta">
+                                    <img src="${avatarSrc}" alt="${emp.firstName}" class="employee-avatar">
+                                    <div class="employee-name-container">
+                                        <span class="employee-name">${emp.firstName} ${emp.lastName}</span>
+                                        <span class="employee-id">${emp.id}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-info">${emp.department}</span></td>
+                            <td>${emp.designation}</td>
+                            <td><a href="mailto:${emp.email}" style="color: var(--accent-cyan); text-decoration: underline;">${emp.email}</a></td>
+                            <td>${emp.phone}</td>
+                            <td style="font-weight: 600; color: var(--text-light);">$${parseFloat(emp.salary).toLocaleString()}</td>
+                            <td>
+                                <span class="badge ${attBadgeClass}">${emp.attendance}%</span>
+                            </td>
+                            <td>
+                                <div class="table-actions">
+                                    <button type="button" class="action-btn action-edit" onclick="editEmployee('${emp.id}')" title="Edit Profile">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </button>
+                                    <button type="button" class="action-btn action-delete" onclick="triggerDelete('${emp.id}')" title="Delete Profile">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tableSummary.textContent = `Showing ${employees.length} entries`;
+            }
+
+            // Expose Edit & Delete actions globally so onclick handlers can access them
+            window.editEmployee = (id) => {
+                window.location.href = `addemployee.html?id=${id}`;
+            };
+
+            window.triggerDelete = (id) => {
+                const emp = EmployeeDB.getEmployee(id);
+                if (emp) {
+                    confirmAction(
+                        'Confirm Delete',
+                        `Are you sure you want to permanently remove employee record for ${emp.firstName} ${emp.lastName} (${emp.id})? This action cannot be undone.`,
+                        'Delete Employee',
+                        () => {
+                            const success = EmployeeDB.deleteEmployee(id);
+                            if (success) {
+                                showToast(`${emp.firstName} ${emp.lastName} deleted successfully`, 'success');
+                                renderTable();
+                            } else {
+                                showToast('Error deleting employee', 'error');
+                            }
+                        }
+                    );
+                }
+            };
+
+            // Event Listeners
+            searchInput.addEventListener('input', renderTable);
+            deptFilter.addEventListener('change', renderTable);
+            sortFilter.addEventListener('change', renderTable);
+
+            // Initial Draw
+            renderTable();
+        });
+    </script>
+</body>
+</html>

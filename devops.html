@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Management System - DevOps Simulation Dashboard">
+    <title>DevOps Dashboard | Employee Management System</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-square-poll-horizontal"></i>
+                <span>EMS Admin</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li id="menu-dashboard">
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li id="menu-employees">
+                    <a href="employees.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li id="menu-reports">
+                    <a href="reports.html">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li id="menu-devops">
+                    <a href="devops.html">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>DevOps</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button type="button" class="toggle-sidebar-btn" id="toggleSidebar" aria-label="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="page-title" style="margin-bottom: 0;">
+                        <h1 style="font-size: 1.25rem;">DevOps Hub</h1>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="user-profile-nav">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='50' fill='%230078d4'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='40' font-family='Outfit'>A</text></svg>" alt="Admin Avatar" class="user-avatar-small">
+                        <div class="user-info-text">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">System Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content Body -->
+            <div class="content-body">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>DevOps Simulation Workspace</h1>
+                        <p>Simulate Git commits, continuous integration workflows (GitHub Actions), Docker image builds, and container deployments.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary" id="runPipelineBtn" style="height: 42px;">
+                            <i class="fa-solid fa-play"></i> Run CI/CD Pipeline
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DevOps Status Cards Row -->
+                <div class="glass-card devops-info-grid">
+                    <div class="devops-info-card">
+                        <i class="fa-solid fa-code-branch"></i>
+                        <div class="devops-info-details">
+                            <h4>Git Branch</h4>
+                            <p id="infoBranch">main</p>
+                        </div>
+                    </div>
+                    
+                    <div class="devops-info-card">
+                        <i class="fa-solid fa-hashtag"></i>
+                        <div class="devops-info-details">
+                            <h4>Latest Commit</h4>
+                            <p id="infoCommit">a5d8f92</p>
+                        </div>
+                    </div>
+
+                    <div class="devops-info-card">
+                        <i class="fa-solid fa-spinner" id="pipelineStatusIcon"></i>
+                        <div class="devops-info-details">
+                            <h4>CI/CD Build</h4>
+                            <p id="infoBuild">Success</p>
+                        </div>
+                    </div>
+
+                    <div class="devops-info-card">
+                        <i class="fa-solid fa-docker" style="color: #0db7ed;"></i>
+                        <div class="devops-info-details">
+                            <h4>Docker Image</h4>
+                            <p id="infoDocker">ems-app:v1.0.0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pipeline Diagram Visual Card -->
+                <div class="glass-card">
+                    <h3>Interactive Visual Pipeline</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.25rem; margin-bottom: 2rem;">
+                        Track progression stages from development commits to Docker containers and cloud environments.
+                    </p>
+
+                    <!-- Visual Pipeline diagram container -->
+                    <div class="pipeline-visual-wrapper">
+                        <div class="pipeline-diagram">
+                            
+                            <!-- Node 1: Developer -->
+                            <div class="pipeline-node success" id="node-developer">
+                                <div class="node-icon-circle">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <span class="node-label">Developer</span>
+                            </div>
+
+                            <!-- Connector 1 -->
+                            <div class="pipeline-connector" id="conn-developer-git">
+                                <div class="pipeline-connector-progress"></div>
+                            </div>
+
+                            <!-- Node 2: Git -->
+                            <div class="pipeline-node waiting" id="node-git">
+                                <div class="node-icon-circle">
+                                    <i class="fa-solid fa-code-branch"></i>
+                                </div>
+                                <span class="node-label">Local Git</span>
+                            </div>
+
+                            <!-- Connector 2 -->
+                            <div class="pipeline-connector" id="conn-git-github">
+                                <div class="pipeline-connector-progress"></div>
+                            </div>
+
+                            <!-- Node 3: GitHub -->
+                            <div class="pipeline-node waiting" id="node-github">
+                                <div class="node-icon-circle">
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <span class="node-label">GitHub Repo</span>
+                            </div>
+
+                            <!-- Connector 3 -->
+                            <div class="pipeline-connector" id="conn-github-actions">
+                                <div class="pipeline-connector-progress"></div>
+                            </div>
+
+                            <!-- Node 4: GitHub Actions -->
+                            <div class="pipeline-node waiting" id="node-actions">
+                                <div class="node-icon-circle">
+                                    <i class="fa-solid fa-gears"></i>
+                                </div>
+                                <span class="node-label">CI Runner</span>
+                            </div>
+
+                            <!-- Connector 4 -->
+                            <div class="pipeline-connector" id="conn-actions-docker">
+                                <div class="pipeline-connector-progress"></div>
+                            </div>
+
+                            <!-- Node 5: Docker -->
+                            <div class="pipeline-node waiting" id="node-docker">
+                                <div class="node-icon-circle">
+                                    <i class="fa-brands fa-docker"></i>
+                                </div>
+                                <span class="node-label">Docker Registry</span>
+                            </div>
+
+                            <!-- Connector 5 -->
+                            <div class="pipeline-connector" id="conn-docker-deploy">
+                                <div class="pipeline-connector-progress"></div>
+                            </div>
+
+                            <!-- Node 6: Deployment -->
+                            <div class="pipeline-node waiting" id="node-deploy">
+                                <div class="node-icon-circle">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <span class="node-label">Deployment</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Logs / Terminal Card -->
+                <div class="glass-card devops-console-card">
+                    <div class="console-header">
+                        <div class="console-dots">
+                            <span class="console-dot red"></span>
+                            <span class="console-dot yellow"></span>
+                            <span class="console-dot green"></span>
+                        </div>
+                        <div class="console-title">bash - run-pipeline.sh</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);"><i class="fa-solid fa-terminal"></i></div>
+                    </div>
+                    <div class="console-body" id="consoleBody">
+                        <div class="console-line info">[SYSTEM] Console idle. Press "Run CI/CD Pipeline" to trigger simulator workflow.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <p>Employee Management System &copy; 2026. Developed for DevOps Culture and Practices Project</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Core Logic Scripts -->
+    <script src="js/employee.js"></script>
+    <script src="js/devops.js"></script>
+</body>
+</html>
